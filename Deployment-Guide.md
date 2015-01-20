@@ -41,9 +41,7 @@ In settings you'll change:
 ADMINS = (  
         ('John Evans', 'evans.johnphilip@gmail.com'),  
 )   
-  
-# Database  
-# https://docs.djangoproject.com/en/1.7/ref/settings/#databases  
+
   
 DATABASES = {  
     'default': {  
