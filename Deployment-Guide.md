@@ -100,6 +100,12 @@ $ ls
 look for the error _your app_ .log file and vim into it, make sure you scroll down to the bottom for traceback.
 
 
+sources:  
+http://docs.webfaction.com/software/django/config.html  
+https://community.webfaction.com/questions/10239/django-media_urlmedia_root-settings  
+http://michal.karzynski.pl/blog/2013/09/14/django-in-virtualenv-on-webfactions-apache-with-mod-wsgi/  
+https://community.webfaction.com/questions/4253/simple-virtualenv-usage-with-django  
+
 
 
 
