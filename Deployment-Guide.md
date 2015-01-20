@@ -37,7 +37,10 @@ git pull from your github repo
 In settings you'll change:  
 * allowed hosts to include your website
 * add a different secret key
+* turn off debug and template debug
 * set up your database to be like this:  
+
+
 ADMINS = (  
         ('John Evans', 'evans.johnphilip@gmail.com'),  
 )   
@@ -51,6 +54,52 @@ DATABASES = {
         'PASSWORD': 'some pass',  
     }   
 }  
+
+
+Scroll down to where you define your static information like this example (note, unipath has been installed to make path names easier (pip install unipath):  
+
+
+STATIC_URL = 'http://johnevans.bio/static/'  
+MEDIA_URL = 'http://johnevans.bio/static/media/'  
+  
+MEDIA_ROOT = BASE_DIR.ancestor(2).child('static_media','media')  
+STATIC_ROOT = BASE_DIR.ancestor(2).child('static_media')  
+  
+STATICFILES_DIRS = (  
+    os.path.join(BASE_DIR, 'static'),  
+    )  
+  
+
+Check your wsgi.py that it is pointing to the correct settings file.  
+
+cd out to your base directory (one with manage.py)  
+go ahead and $ python2.7 manage.py collectstatic
+check the path to make sure it is installing in the directory that is named: static_app, otherwise go back into your settings and change the path on STATIC_ROOT to point to static_app  
+
+$ python2.7 manage.py syncdb  
+create a new user and password  
+
+
+cd out to where apache2 directory is located
+$ cd apache2
+$ cd conf
+$ vim httpd.conf
+
+This will be a little tricky.  You'll need to change all of the paths to resemble the paths of your new webapp, this may not be nessesary, depending on the complexity of your layout.  but if you wsgi.py or manage.py files are now in different locations, you'll need to change every possible path to resemble this.
+
+cd back out to the directory with apache2 then:  
+$ ./apache2/bin/restart  
+
+with luck your site will start.
+
+Common problems usually are related to problems in the httpd.conf file, or if there is no static media being served then you'll need to change the paths in your settings file under STATIC_ROOT or MEDIA_ROOT.   
+
+If there are errors you can check in:  
+$ cd ~/logs/user  
+$ ls   
+look for the error _your app_ .log file and vim into it, make sure you scroll down to the bottom for traceback.
+
+
 
 
 
